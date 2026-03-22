@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的第一个网页</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn {
+            background: #ff6b6b;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin: 10px;
+        }
+        
+        .btn:hover {
+            background: #ff5252;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .counter {
+            font-size: 1.2em;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎉 欢迎来到我的网页！</h1>
+        
+        <div class="card">
+            <h2>这是一个简单的个人网页</h2>
+            <p>这是使用HTML、CSS和JavaScript创建的第一个网页。</p>
+            <p>这个网页展示了基本的网页开发技能。</p>
+        </div>
+        
+        <div class="card">
+            <h3>功能特点</h3>
+            <ul>
+                <li>响应式设计</li>
+                <li>现代化UI界面</li>
+                <li>交互式按钮</li>
+                <li>计数器功能</li>
+            </ul>
+        </div>
+        
+        <div class="counter">
+            <p>页面访问次数：<span id="count">0</span></p>
+            <button class="btn" onclick="incrementCounter()">点击计数</button>
+        </div>
+        
+        <div class="card">
+            <h3>关于这个项目</h3>
+            <p>这是一个演示项目，展示了基本的网页开发技能。</p>
+            <p>使用OpenClaw助手创建并部署到GitHub。</p>
+        </div>
+    </div>
+
+    <script>
+        // 计数器功能
+        let count = localStorage.getItem('visitCount') || 0;
+        count = parseInt(count) + 1;
+        localStorage.setItem('visitCount', count);
+        document.getElementById('count').textContent = count;
+
+        function incrementCounter() {
+            count++;
+            document.getElementById('count').textContent = count;
+            localStorage.setItem('visitCount', count);
+            
+            // 添加点击动画效果
+            const btn = event.target;
+            btn.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                btn.style.transform = 'scale(1)';
+            }, 100);
+        }
+
+        // 页面加载动画
+        window.addEventListener('load', function() {
+            const container = document.querySelector('.container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(20px)';
+            
+            setTimeout(() => {
+                container.style.transition = 'all 0.8s ease';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>
